@@ -46,7 +46,7 @@ function displayList(list) {
 
     div.innerHTML = `
     <img class="movie-poster" src=${movie.Poster}>
-      <strong>${movie.Title}</strong> (${movie.Year})
+      <h3>${movie.Title}</h3> (${movie.Year})
       <br>
       <button>${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
     `;
