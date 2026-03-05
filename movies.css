@@ -1,117 +1,154 @@
-/* --- RESET --- */
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
-/* --- PAGE --- */
+/* PAGE */
 body {
-  background: #0f0f0f;
-  color: white;
-  padding: 30px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #141414, #000);
+  color: #fff;
+  padding: 40px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  perspective: 1500px; /* Active la 3D */
 }
 
-/* --- BARRE DE RECHERCHE --- */
-.search-zone {
+/* BARRE DE RECHERCHE */
+.search-bar {
   display: flex;
-  gap: 10px;
-  margin-bottom: 35px;
+  gap: 12px;
+  margin-bottom: 40px;
 }
 
-.search-zone input {
-  padding: 12px;
-  width: 300px;
-  border: none;
-  border-radius: 4px;
-  outline: none;
-  background: #1c1c1c;
-  color: white;
-}
-
-.search-zone input::placeholder {
-  color: #888;
-}
-
-.search-zone button {
-  padding: 12px 18px;
-  border: none;
-  background: #2b7cff;
-  color: white;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.search-zone button:hover {
-  background: #1a5ed6;
-}
-
-/* --- ZONE D'AFFICHAGE EN GRILLE (films côte à côte) --- */
-div {
-  width: 100%;
-  max-width: 1100px;
-}
-
-#results,
-#favorites,
-body > div {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 25px;
-}
-
-/* --- CARTE FILM (style téléchargement) --- */
-.movie-card {
-  background: #1a1a1a;
-  padding: 12px;
-  border-radius: 6px;
-  text-align: center;
-  transition: 0.2s;
+.searchInput {
+  width: 320px;
+  padding: 14px;
+  border-radius: 10px;
   border: 1px solid #222;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  color: white;
+  outline: none;
+  transition: 0.3s;
 }
 
+.searchInput:focus {
+  border-color: #2b7cff;
+  box-shadow: 0 0 15px rgba(43, 124, 255, 0.5);
+}
+
+/* BOUTONS */
+.searchBtn,
+.favBtn {
+  padding: 14px 20px;
+  background: linear-gradient(145deg, #2b7cff, #1a5ed6);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(43, 124, 255, 0.4);
+}
+
+.searchBtn:hover,
+.favBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(43, 124, 255, 0.7);
+}
+
+/* ZONE DES FILMS */
+.resultsZone {
+  width: 100%;
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 35px;
+}
+
+/* CARTE FILM */
+.movie-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transition: 0.4s ease;
+  transform-style: preserve-3d;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* EFFET 3D AU HOVER */
 .movie-card:hover {
-  transform: scale(1.05);
+  transform: rotateX(8deg) rotateY(-8deg) scale(1.05);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(43, 124, 255, 0.5);
   border-color: #2b7cff;
 }
 
-/* --- POSTER --- */
-.movie-poster {
+/* POSTER */
+.movie-card img {
   width: 100%;
-  height: 260px;
+  height: 300px;
   object-fit: cover;
-  border-radius: 4px;
-  margin-bottom: 10px;
+  border-radius: 15px;
+  transition: 0.4s;
 }
 
-/* --- INFO FILM --- */
-.movie-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.movie-card:hover img {
+  transform: scale(1.05);
 }
 
-.movie-info strong {
-  font-size: 15px;
-  color: #e6e6e6;
+/* TITRES */
+.movie-card h3 {
+  font-size: 20px;
+  margin-top: 15px;
+  font-weight: 600;
 }
 
-/* --- BOUTON FAVORIS --- */
-.movie-info button {
-  padding: 8px 10px;
+.movie-card h4,
+.movie-card h5 {
+  font-size: 14px;
+  color: #bbb;
+  margin-top: 5px;
+}
+
+/* BOUTON FAVORIS */
+.movie-card button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: linear-gradient(145deg, #ffcc00, #e6b800);
   border: none;
-  background: #2b7cff;
-  color: white;
-  border-radius: 4px;
+  border-radius: 10px;
+  color: #000;
   cursor: pointer;
-  transition: 0.2s;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
 }
 
-.movie-info button:hover {
-  background: #1a5ed6;
+.movie-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 204, 0, 0.6);
+}
+
+/* ANIMATION APPARITION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

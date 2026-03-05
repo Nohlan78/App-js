@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>App JS</title>
-
+    <title>OMDB API</title>
     <script src="movies.js" defer></script>
-
     <link rel="stylesheet" href="movies.css" />
   </head>
   <body>
-    <div class="search-zone">
-      <input placeholder="Cherchez ici votre film" type="text" />
-      <button id="search-btn">Chercher</button>
-      <button id="Fav">Favoris</button>
+    <h1>OMDB API Exo en JS</h1>
+
+    <div class="searchZone">
+      <input
+        class="searchInput"
+        type="text"
+        placeholder="Cherchez un film ici ..."
+        name="search"
+      />
+      <div class="buttons">
+        <button class="searchBtn">Chercher</button>
+        <button class="favBtn">Favoris</button>
+      </div>
     </div>
+    <div class="resultsZone"></div>
   </body>
 </html>
